@@ -1,0 +1,6 @@
+# Raw source photos (large originals) — not needed for the site
+Spotlight Fotos/
+
+# Tooling / local config
+.claude/
+.image-slots.state.json
