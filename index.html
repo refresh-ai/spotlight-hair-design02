@@ -70,17 +70,15 @@
   <button onClick="{{ toggleMenu }}" class="lm-burger" style="display:none;background:none;border:none;color:#201b14;font-size:26px;cursor:pointer;padding:6px;line-height:1">≡</button>
 </nav>
 
-<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-  <div style="position:fixed;inset:0;z-index:140;background:rgba(247,244,239,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">
-    <button onClick="{{ closeMenu }}" style="position:absolute;top:22px;right:26px;background:none;border:none;color:#201b14;font-size:30px;cursor:pointer;line-height:1">×</button>
+<div style="position:fixed;inset:0;z-index:140;background:rgba(247,244,239,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:{{ menuOpen ? '1' : '0' }};pointer-events:{{ menuOpen ? 'auto' : 'none' }};transition:opacity .35s cubic-bezier(.16,.8,.3,1)">
+  <button onClick="{{ closeMenu }}" style="position:absolute;top:22px;right:26px;background:none;border:none;color:#201b14;font-size:30px;cursor:pointer;line-height:1">×</button>
     <a onClick="{{ closeMenu }}" href="#bewertungen" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Bewertungen</a>
     <a onClick="{{ closeMenu }}" href="#atelier" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Atelier</a>
     <a onClick="{{ closeMenu }}" href="#galerie" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Galerie</a>
     <a onClick="{{ closeMenu }}" href="#kontakt" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Kontakt</a>
     <a onClick="{{ closeMenu }}" href="#buchung" style="text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#201b14;padding:15px 32px;border-radius:100px;margin-top:8px">Termin buchen</a>
-    <a href="https://www.instagram.com/spotlight_hair_design_burgdorf/" target="_blank" rel="noopener" aria-label="Instagram" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#201b14;margin-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg> Instagram</a>
-  </div>
-</sc-if>
+  <a href="https://www.instagram.com/spotlight_hair_design_burgdorf/" target="_blank" rel="noopener" aria-label="Instagram" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#201b14;margin-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg> Instagram</a>
+</div>
 
 <div style="position:relative;z-index:3">
 <!-- HERO with spotlight reveal -->
