@@ -23,6 +23,17 @@
   @keyframes pulse{0%,100%{opacity:.5}50%{opacity:.9}}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
   @media (prefers-reduced-motion:reduce){[data-blob]{animation:none!important}}
+  /* Galerie auf dem Handy: einspaltig, volle Bilder ohne Beschnitt */
+  @media (max-width:640px){
+    .lm-gallery{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;align-items:start!important}
+    .lm-gallery image-slot{grid-column:auto!important;grid-row:auto!important;width:100%!important;height:auto!important}
+    #g1{aspect-ratio:2642/1617}
+    #g2,#g3,#g4,#g5{aspect-ratio:1600/1067}
+    #g6{aspect-ratio:3936/2624}
+    #g7{aspect-ratio:1994/1427}
+  }
+  /* Handy: dekorative Effekte aus – vermeidet dauerhaftes Compositing über dem Buchungs-Widget */
+  @media (max-width:900px){[data-spot],[data-aurora]{display:none!important}}
 </style>
 <script src="./image-slot.js"></script>
 <script>
@@ -37,7 +48,7 @@
 <div data-progress style="position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,#c69a5b,#e7c79a);z-index:130"></div>
 
 <!-- fixed aurora wash -->
-<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden">
+<div data-aurora aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden">
   <div data-blob style="position:absolute;top:-14%;left:-8%;width:44vw;height:44vw;background:radial-gradient(circle,rgba(255,214,176,.5),transparent 66%);filter:blur(26px);animation:drift1 16s ease-in-out infinite"></div>
   <div data-blob style="position:absolute;top:34%;right:-12%;width:42vw;height:42vw;background:radial-gradient(circle,rgba(214,230,235,.55),transparent 66%);filter:blur(28px);animation:drift2 20s ease-in-out infinite"></div>
   <div data-blob style="position:absolute;bottom:-16%;left:26%;width:40vw;height:40vw;background:radial-gradient(circle,rgba(231,221,239,.5),transparent 66%);filter:blur(28px);animation:drift1 24s ease-in-out infinite"></div>
@@ -98,7 +109,7 @@
     <h2 data-reveal style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,5.5vw,62px);margin:0;opacity:0;transform:translateY(22px);transition:opacity .85s .05s ease,transform .85s .05s cubic-bezier(.16,.8,.3,1)">Ihren Termin buchen</h2>
     <p data-reveal style="max-width:520px;margin:18px auto 38px;font-size:15px;line-height:1.7;color:rgba(32,27,20,.6);font-weight:300;opacity:0;transition:opacity .85s .1s ease">24/7 buchbar · kostenlos · sofortige Bestätigung. Reservieren Sie direkt hier über Planity.</p>
   </div>
-  <div data-reveal style="background:#fff;border-radius:22px;overflow:visible;text-align:left;box-shadow:0 34px 80px -40px rgba(32,27,20,.5);border:1px solid rgba(255,255,255,.9);padding:clamp(16px, 3vw, 32px);position:relative;z-index:5;isolation:isolate;opacity:0;transition:opacity .9s .1s ease">
+  <div data-reveal style="background:#fff;border-radius:22px;overflow:visible;text-align:left;box-shadow:0 34px 80px -40px rgba(32,27,20,.5);border:1px solid rgba(255,255,255,.9);padding:clamp(16px, 3vw, 32px);opacity:0;transition:opacity .9s .1s ease">
     <div id="planity"></div>
     <noscript><div style="padding:40px;text-align:center;color:#333">Bitte aktivieren Sie JavaScript für die Online-Buchung.</div></noscript>
   </div>
@@ -261,9 +272,13 @@
       </div>
     </div>
   </div>
-  <div style="max-width:1180px;margin:44px auto 0;padding-top:24px;border-top:1px solid rgba(32,27,20,.1);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12px;color:rgba(32,27,20,.4)">
+  <div style="max-width:1180px;margin:44px auto 0;padding-top:24px;border-top:1px solid rgba(32,27,20,.1);display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;font-size:12px;color:rgba(32,27,20,.4)">
     <span>© {{ year }} Spotlight Hair Design · Burgdorf</span>
-    <span>Online-Terminbuchung powered by Planity</span>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+      <a href="impressum.html" style="color:rgba(32,27,20,.5);text-decoration:none" style-hover="color:#b0824a">Impressum</a>
+      <a href="datenschutz.html" style="color:rgba(32,27,20,.5);text-decoration:none" style-hover="color:#b0824a">Datenschutz</a>
+      <span>Online-Terminbuchung powered by Planity</span>
+    </div>
   </div>
 </footer>
 </div>
@@ -333,7 +348,15 @@ class Component extends DCLogic {
     const gold = document.querySelector('[data-gold]');
     const prog = document.querySelector('[data-progress]');
 
-    if (reduce) { if (gold) { gold.style.webkitMaskImage = 'none'; gold.style.maskImage = 'none'; } return; }
+    // Scroll-Fortschritt ohne rAF (läuft auch, wenn die rAF-Schleife auf Mobil aus ist).
+    this.onProg = () => { if (!prog) return; const max = document.documentElement.scrollHeight - innerHeight; prog.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%'; };
+    window.addEventListener('scroll', this.onProg, { passive: true });
+    this.onProg();
+
+    // Touch-Geräte / reduzierte Bewegung: kein Cursor-Spotlight und KEINE dauerhafte rAF-Schleife
+    // (vermeidet schweres Compositing/Main-Thread-Last über dem eingebetteten Planity-Widget auf
+    // dem Handy). Gold-Headline wird statisch gezeigt.
+    if (reduce || !fine) { if (gold) { gold.style.webkitMaskImage = 'none'; gold.style.maskImage = 'none'; } return; }
 
     let mx = innerWidth / 2, my = innerHeight * 0.32, sx = mx, sy2 = my;
     if (fine) window.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
@@ -366,6 +389,7 @@ class Component extends DCLogic {
     if (this._io) this._io.disconnect();
     if (this._raf) cancelAnimationFrame(this._raf);
     if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
+    if (this.onProg) window.removeEventListener('scroll', this.onProg);
     if (this.mq) this.mq.removeEventListener('change', this.applyMq);
   }
 }

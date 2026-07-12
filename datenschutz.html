@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz — Spotlight Hair Design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#f7f4ef;color:#201b14;font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  ::selection{background:#c69a5b;color:#fff}
+  a{color:inherit}
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-36px,28px) scale(1.1)}}
+  @media (prefers-reduced-motion:reduce){[data-blob]{animation:none!important}}
+  .legal h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(20px,2.6vw,26px);color:#201b14;margin:38px 0 14px}
+  .legal h2:first-child{margin-top:0}
+  .legal h3{font-family:'Jost',system-ui,sans-serif;font-weight:500;font-size:14px;letter-spacing:.04em;color:#b0824a;margin:22px 0 8px}
+  .legal p{font-size:15.5px;line-height:1.85;color:rgba(32,27,20,.72);font-weight:300;margin:0 0 14px}
+  .legal ul{margin:0 0 14px;padding-left:20px}
+  .legal li{font-size:15.5px;line-height:1.85;color:rgba(32,27,20,.72);font-weight:300;margin-bottom:6px}
+  .legal a{color:#b0824a;text-decoration:none;border-bottom:1px solid rgba(198,154,91,.5)}
+  .legal .ph{color:#b0824a;font-style:italic}
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="position:relative">
+<!-- fixed aurora wash -->
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden">
+  <div data-blob style="position:absolute;top:-14%;left:-8%;width:44vw;height:44vw;background:radial-gradient(circle,rgba(255,214,176,.5),transparent 66%);filter:blur(26px);animation:drift1 16s ease-in-out infinite"></div>
+  <div data-blob style="position:absolute;top:34%;right:-12%;width:42vw;height:42vw;background:radial-gradient(circle,rgba(214,230,235,.55),transparent 66%);filter:blur(28px);animation:drift2 20s ease-in-out infinite"></div>
+</div>
+
+<!-- NAV -->
+<nav ref="{{ setNav }}" style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,56px);transition:background .4s ease,padding .3s ease,box-shadow .4s ease">
+  <a href="index.html" style="text-decoration:none;display:flex;align-items:center"><img src="logo-ink.png" alt="Spotlight Hair Design" style="height:62px;width:auto;display:block"/></a>
+  <div class="lm-links" style="display:flex;gap:28px;align-items:center">
+    <a href="index.html#bewertungen" style="text-decoration:none;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(32,27,20,.72);transition:color .25s" style-hover="color:#b0824a">Bewertungen</a>
+    <a href="index.html#atelier" style="text-decoration:none;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(32,27,20,.72);transition:color .25s" style-hover="color:#b0824a">Atelier</a>
+    <a href="index.html#galerie" style="text-decoration:none;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(32,27,20,.72);transition:color .25s" style-hover="color:#b0824a">Galerie</a>
+    <a href="index.html#kontakt" style="text-decoration:none;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(32,27,20,.72);transition:color .25s" style-hover="color:#b0824a">Kontakt</a>
+    <a href="https://www.instagram.com/spotlight_hair_design_burgdorf/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display:inline-flex;align-items:center;color:rgba(32,27,20,.72);transition:color .25s" style-hover="color:#b0824a"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="index.html#buchung" style="text-decoration:none;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#fff;background:#201b14;padding:11px 22px;border-radius:100px;box-shadow:0 10px 26px -12px rgba(32,27,20,.5);transition:transform .25s" style-hover="transform:translateY(-2px)">Termin buchen</a>
+  </div>
+  <button onClick="{{ toggleMenu }}" class="lm-burger" style="display:none;background:none;border:none;color:#201b14;font-size:26px;cursor:pointer;padding:6px;line-height:1">≡</button>
+</nav>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:140;background:rgba(247,244,239,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">
+    <button onClick="{{ closeMenu }}" style="position:absolute;top:22px;right:26px;background:none;border:none;color:#201b14;font-size:30px;cursor:pointer;line-height:1">×</button>
+    <a onClick="{{ closeMenu }}" href="index.html" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Startseite</a>
+    <a onClick="{{ closeMenu }}" href="index.html#bewertungen" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Bewertungen</a>
+    <a onClick="{{ closeMenu }}" href="index.html#atelier" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Atelier</a>
+    <a onClick="{{ closeMenu }}" href="index.html#galerie" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Galerie</a>
+    <a onClick="{{ closeMenu }}" href="index.html#kontakt" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Kontakt</a>
+    <a onClick="{{ closeMenu }}" href="index.html#buchung" style="text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#201b14;padding:15px 32px;border-radius:100px;margin-top:8px">Termin buchen</a>
+  </div>
+</sc-if>
+
+<div style="position:relative;z-index:3">
+<main style="max-width:800px;margin:0 auto;padding:clamp(130px,18vh,170px) clamp(20px,5vw,56px) 40px">
+  <div data-reveal style="opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,.8,.3,1)">
+    <div style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#b0824a;margin-bottom:18px">Rechtliches</div>
+    <h1 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(38px,6vw,64px);line-height:1.05;margin:0 0 12px">Datenschutz­erklärung</h1>
+    <p style="font-size:14px;color:rgba(32,27,20,.5);font-weight:300;margin:0 0 40px">Stand: {{ updated }}</p>
+  </div>
+
+  <div data-reveal class="legal" style="opacity:0;transform:translateY(20px);transition:opacity .85s .05s ease,transform .85s .05s cubic-bezier(.16,.8,.3,1);background:#fff;border-radius:22px;box-shadow:0 34px 80px -40px rgba(32,27,20,.5);border:1px solid rgba(255,255,255,.9);padding:clamp(26px,4vw,52px)">
+
+    <h2>1. Verantwortlicher</h2>
+    <p>
+      Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br/>
+      Spotlight Hair Design, Inhaber:in <span class="ph">[Name bitte ergänzen]</span><br/>
+      Vor dem Celler Tor 1, 31303 Burgdorf, Deutschland<br/>
+      Telefon: <span class="ph">[bitte ergänzen]</span> · E-Mail: <span class="ph">[bitte ergänzen]</span><br/>
+      Weitere Angaben im <a href="impressum.html">Impressum</a>.
+    </p>
+
+    <h2>2. Allgemeines zur Datenverarbeitung</h2>
+    <p>Wir verarbeiten personenbezogene Daten unserer Nutzer:innen grundsätzlich nur, soweit dies zur Bereitstellung einer funktionsfähigen Website sowie unserer Inhalte und Leistungen erforderlich ist. Rechtsgrundlagen sind insbesondere Art. 6 Abs. 1 lit. a DSGVO (Einwilligung), Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung/-erfüllung, z. B. Terminbuchung) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer technisch einwandfreien und ansprechenden Darstellung unseres Angebots).</p>
+
+    <h2>3. Bereitstellung der Website / Hosting</h2>
+    <p>Diese Website wird bei Netlify, Inc. (USA) gehostet. Beim Aufrufen der Website werden durch den Hosting-Anbieter automatisch Informationen in sogenannten Server-Logfiles erfasst (u. a. IP-Adresse, Datum und Uhrzeit der Anfrage, aufgerufene Seite, Browsertyp, Referrer-URL). Diese Verarbeitung dient der technischen Bereitstellung und der Gewährleistung der Systemsicherheit (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">netlify.com/privacy</a></p>
+
+    <h2>4. Google Fonts</h2>
+    <p>Zur einheitlichen Darstellung von Schriftarten nutzt diese Website „Google Fonts" (Instrument Serif, Jost), bereitgestellt von Google Ireland Limited. Beim Aufruf der Seite werden die benötigten Schriftdateien von Google-Servern nachgeladen; dabei kann Ihre IP-Adresse an Google übermittelt werden (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+
+    <h2>5. Google Maps</h2>
+    <p>Auf unserer Startseite binden wir eine Karte des Dienstes Google Maps ein, um unseren Standort anschaulich darzustellen. Beim Laden der Kartenansicht wird eine Verbindung zu Servern von Google Ireland Limited hergestellt; dabei können Ihre IP-Adresse und ggf. weitere Daten an Google übertragen werden, auch ohne dass Sie mit der Karte interagieren (Art. 6 Abs. 1 lit. f DSGVO). Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+
+    <h2>6. Online-Terminbuchung (Planity)</h2>
+    <p>Für die Online-Terminbuchung binden wir das Buchungswidget des Anbieters Planity SAS ein. Wenn Sie darüber einen Termin anfragen oder buchen, verarbeitet Planity die von Ihnen eingegebenen Daten (z. B. Name, Kontaktdaten, gewünschte Leistung, Terminwunsch) sowie technische Daten, um die Buchung zu ermöglichen (Art. 6 Abs. 1 lit. b DSGVO). Planity setzt hierfür u. a. Dienste von Stripe (Zahlungsabwicklung) und Google Firebase (technische Infrastruktur) als Subunternehmer ein. Einzelheiten zur Datenverarbeitung durch Planity entnehmen Sie bitte dessen eigener Datenschutzerklärung: <a href="https://www.planity.com/de-DE/" target="_blank" rel="noopener">planity.com</a></p>
+
+    <h2>7. Instagram-Verlinkung</h2>
+    <p>Wir verweisen auf unserer Website mit einem einfachen Link auf unser Instagram-Profil (Anbieter: Meta Platforms Ireland Limited). Es handelt sich dabei nicht um ein eingebettetes Social-Media-Plugin — beim Besuch unserer Website werden dadurch keine Daten an Instagram übermittelt. Erst wenn Sie aktiv auf den Link klicken und Instagram besuchen, gilt dessen Datenschutzerklärung: <a href="https://www.instagram.com/legal/privacy/" target="_blank" rel="noopener">instagram.com/legal/privacy</a></p>
+
+    <h2>8. Cookies und ähnliche Technologien</h2>
+    <p>Wir selbst setzen keine eigenen Tracking- oder Marketing-Cookies ein. Die oben genannten eingebundenen Dienste (insbesondere das Buchungswidget und die Kartenansicht) können jedoch technisch bedingt eigene Cookies oder vergleichbare Technologien setzen, um ihre Funktion bereitzustellen. Informationen hierzu finden Sie in den jeweils verlinkten Datenschutzerklärungen der Anbieter.</p>
+
+    <h2>9. SSL-/TLS-Verschlüsselung</h2>
+    <p>Diese Website nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile Ihres Browsers von „http://" auf „https://" wechselt und an dem Schloss-Symbol in Ihrer Browserzeile.</p>
+
+    <h2>10. Ihre Rechte</h2>
+    <p>Ihnen stehen als betroffene Person gegenüber uns hinsichtlich Ihrer personenbezogenen Daten folgende Rechte zu:</p>
+    <ul>
+      <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+      <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+      <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+      <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+      <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+      <li>Widerspruchsrecht gegen die Verarbeitung (Art. 21 DSGVO)</li>
+      <li>Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO), z. B. bei der Landesbeauftragten für den Datenschutz Niedersachsen</li>
+    </ul>
+    <p>Zur Ausübung dieser Rechte wenden Sie sich bitte an die oben unter „Verantwortlicher" genannte Kontaktadresse.</p>
+
+    <h2>11. Aktualität und Änderung dieser Datenschutzerklärung</h2>
+    <p>Diese Datenschutzerklärung ist aktuell gültig (Stand {{ updated }}). Durch die Weiterentwicklung unserer Website und Angebote oder aufgrund geänderter gesetzlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung anzupassen.</p>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid rgba(32,27,20,.1);padding:clamp(46px,7vh,72px) clamp(20px,5vw,56px) 36px;background:rgba(255,255,255,.4)">
+  <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-start">
+    <div style="max-width:320px">
+      <img src="logo-ink.png" alt="Spotlight Hair Design" style="height:60px;width:auto;display:block;margin-bottom:18px"/>
+      <p style="font-size:14px;line-height:1.7;color:rgba(32,27,20,.55);font-weight:300;margin:0">Premium Haar-Atelier im Herzen von Burgdorf. Schnitt, Farbe &amp; Pflege auf höchstem Niveau.</p>
+      <a href="https://www.instagram.com/spotlight_hair_design_burgdorf/" target="_blank" rel="noopener" aria-label="Instagram — Spotlight Hair Design" style="display:inline-flex;align-items:center;gap:11px;margin-top:20px;font-size:13px;color:rgba(32,27,20,.62);text-decoration:none" style-hover="color:#b0824a"><span style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(32,27,20,.15);border-radius:50%;flex:0 0 auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></span> @spotlight_hair_design_burgdorf</a>
+    </div>
+    <div style="display:flex;gap:clamp(30px,5vw,70px);flex-wrap:wrap">
+      <div>
+        <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b0824a;margin-bottom:16px">Navigation</div>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:14px">
+          <a href="index.html#atelier" style="text-decoration:none;color:rgba(32,27,20,.65)" style-hover="color:#b0824a">Atelier</a>
+          <a href="index.html#bewertungen" style="text-decoration:none;color:rgba(32,27,20,.65)" style-hover="color:#b0824a">Bewertungen</a>
+          <a href="index.html#galerie" style="text-decoration:none;color:rgba(32,27,20,.65)" style-hover="color:#b0824a">Galerie</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b0824a;margin-bottom:16px">Kontakt</div>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:rgba(32,27,20,.65)">
+          <span>Vor dem Celler Tor 1<br/>31303 Burgdorf</span>
+          <a href="https://www.planity.com/de-DE/spotlight-hair-design-burgdorf-31303" target="_blank" rel="noopener" style="text-decoration:none;color:#b0824a">Termin buchen ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1180px;margin:44px auto 0;padding-top:24px;border-top:1px solid rgba(32,27,20,.1);display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;font-size:12px;color:rgba(32,27,20,.4)">
+    <span>© {{ year }} Spotlight Hair Design · Burgdorf</span>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+      <a href="impressum.html" style="color:rgba(32,27,20,.5);text-decoration:none" style-hover="color:#b0824a">Impressum</a>
+      <a href="datenschutz.html" style="color:rgba(32,27,20,.5);text-decoration:none" style-hover="color:#b0824a">Datenschutz</a>
+      <span>Online-Terminbuchung powered by Planity</span>
+    </div>
+  </div>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { menuOpen: false };
+
+  renderVals() {
+    return {
+      year: new Date().getFullYear(),
+      updated: new Date().toLocaleDateString('de-DE', { month: 'long', year: 'numeric' }),
+      menuOpen: this.state.menuOpen,
+      setRoot: (el) => { this.root = el; },
+      setNav: (el) => { this.navEl = el; },
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+    };
+  }
+
+  componentDidMount() {
+    const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; io.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => { if (reduce) { el.style.opacity = '1'; el.style.transform = 'none'; } else io.observe(el); });
+    this._io = io;
+
+    this.onScroll = () => {
+      const el = this.navEl; if (!el) return;
+      const s = window.scrollY > 30;
+      el.style.background = s ? 'rgba(247,244,239,.82)' : 'transparent';
+      el.style.backdropFilter = s ? 'blur(14px)' : 'none';
+      el.style.webkitBackdropFilter = s ? 'blur(14px)' : 'none';
+      el.style.boxShadow = s ? '0 1px 0 rgba(32,27,20,.08)' : 'none';
+      el.style.paddingTop = s ? '13px' : '18px';
+      el.style.paddingBottom = s ? '13px' : '18px';
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onScroll();
+
+    this.mq = window.matchMedia('(max-width: 900px)');
+    this.applyMq = () => {
+      const links = document.querySelector('.lm-links');
+      const burger = document.querySelector('.lm-burger');
+      const small = this.mq.matches;
+      if (links) links.style.display = small ? 'none' : 'flex';
+      if (burger) burger.style.display = small ? 'block' : 'none';
+    };
+    this.applyMq();
+    this.mq.addEventListener('change', this.applyMq);
+  }
+
+  componentDidUpdate() { if (this.applyMq) this.applyMq(); }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
+    if (this.mq) this.mq.removeEventListener('change', this.applyMq);
+  }
+}
+</script>
+</body>
+</html>

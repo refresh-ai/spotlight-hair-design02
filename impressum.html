@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum — Spotlight Hair Design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#f7f4ef;color:#201b14;font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  ::selection{background:#c69a5b;color:#fff}
+  a{color:inherit}
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-36px,28px) scale(1.1)}}
+  @media (prefers-reduced-motion:reduce){[data-blob]{animation:none!important}}
+  .legal h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(20px,2.6vw,26px);color:#201b14;margin:38px 0 14px}
+  .legal h2:first-child{margin-top:0}
+  .legal p{font-size:15.5px;line-height:1.85;color:rgba(32,27,20,.72);font-weight:300;margin:0 0 14px}
+  .legal a{color:#b0824a;text-decoration:none;border-bottom:1px solid rgba(198,154,91,.5)}
+  .legal .ph{color:#b0824a;font-style:italic}
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="position:relative">
+<!-- fixed aurora wash -->
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden">
+  <div data-blob style="position:absolute;top:-14%;left:-8%;width:44vw;height:44vw;background:radial-gradient(circle,rgba(255,214,176,.5),transparent 66%);filter:blur(26px);animation:drift1 16s ease-in-out infinite"></div>
+  <div data-blob style="position:absolute;top:34%;right:-12%;width:42vw;height:42vw;background:radial-gradient(circle,rgba(214,230,235,.55),transparent 66%);filter:blur(28px);animation:drift2 20s ease-in-out infinite"></div>
+</div>
+
+<!-- NAV -->
+<nav ref="{{ setNav }}" style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,56px);transition:background .4s ease,padding .3s ease,box-shadow .4s ease">
+  <a href="index.html" style="text-decoration:none;display:flex;align-items:center"><img src="logo-ink.png" alt="Spotlight Hair Design" style="height:62px;width:auto;display:block"/></a>
+  <div class="lm-links" style="display:flex;gap:28px;align-items:center">
+    <a href="index.html#bewertungen" style="text-decoration:none;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(32,27,20,.72);transition:color .25s" style-hover="color:#b0824a">Bewertungen</a>
+    <a href="index.html#atelier" style="text-decoration:none;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(32,27,20,.72);transition:color .25s" style-hover="color:#b0824a">Atelier</a>
+    <a href="index.html#galerie" style="text-decoration:none;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(32,27,20,.72);transition:color .25s" style-hover="color:#b0824a">Galerie</a>
+    <a href="index.html#kontakt" style="text-decoration:none;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(32,27,20,.72);transition:color .25s" style-hover="color:#b0824a">Kontakt</a>
+    <a href="https://www.instagram.com/spotlight_hair_design_burgdorf/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display:inline-flex;align-items:center;color:rgba(32,27,20,.72);transition:color .25s" style-hover="color:#b0824a"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="index.html#buchung" style="text-decoration:none;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#fff;background:#201b14;padding:11px 22px;border-radius:100px;box-shadow:0 10px 26px -12px rgba(32,27,20,.5);transition:transform .25s" style-hover="transform:translateY(-2px)">Termin buchen</a>
+  </div>
+  <button onClick="{{ toggleMenu }}" class="lm-burger" style="display:none;background:none;border:none;color:#201b14;font-size:26px;cursor:pointer;padding:6px;line-height:1">≡</button>
+</nav>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:140;background:rgba(247,244,239,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">
+    <button onClick="{{ closeMenu }}" style="position:absolute;top:22px;right:26px;background:none;border:none;color:#201b14;font-size:30px;cursor:pointer;line-height:1">×</button>
+    <a onClick="{{ closeMenu }}" href="index.html" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Startseite</a>
+    <a onClick="{{ closeMenu }}" href="index.html#bewertungen" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Bewertungen</a>
+    <a onClick="{{ closeMenu }}" href="index.html#atelier" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Atelier</a>
+    <a onClick="{{ closeMenu }}" href="index.html#galerie" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Galerie</a>
+    <a onClick="{{ closeMenu }}" href="index.html#kontakt" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Kontakt</a>
+    <a onClick="{{ closeMenu }}" href="index.html#buchung" style="text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#201b14;padding:15px 32px;border-radius:100px;margin-top:8px">Termin buchen</a>
+  </div>
+</sc-if>
+
+<div style="position:relative;z-index:3">
+<main style="max-width:800px;margin:0 auto;padding:clamp(130px,18vh,170px) clamp(20px,5vw,56px) 40px">
+  <div data-reveal style="opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,.8,.3,1)">
+    <div style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#b0824a;margin-bottom:18px">Rechtliches</div>
+    <h1 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(38px,6vw,64px);line-height:1.05;margin:0 0 12px">Impressum</h1>
+    <p style="font-size:14px;color:rgba(32,27,20,.5);font-weight:300;margin:0 0 40px">Angaben gemäß § 5 TMG</p>
+  </div>
+
+  <div data-reveal class="legal" style="opacity:0;transform:translateY(20px);transition:opacity .85s .05s ease,transform .85s .05s cubic-bezier(.16,.8,.3,1);background:#fff;border-radius:22px;box-shadow:0 34px 80px -40px rgba(32,27,20,.5);border:1px solid rgba(255,255,255,.9);padding:clamp(26px,4vw,52px)">
+
+    <h2>Angaben gemäß § 5 TMG</h2>
+    <p>
+      Spotlight Hair Design<br/>
+      Inhaber:in: <span class="ph">[Name bitte ergänzen]</span><br/>
+      Vor dem Celler Tor 1<br/>
+      31303 Burgdorf<br/>
+      Deutschland
+    </p>
+
+    <h2>Kontakt</h2>
+    <p>
+      Telefon: <span class="ph">[bitte ergänzen]</span><br/>
+      E-Mail: <span class="ph">[bitte ergänzen]</span>
+    </p>
+
+    <h2>Umsatzsteuer-ID / Register</h2>
+    <p>
+      Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: <span class="ph">[falls vorhanden, bitte ergänzen]</span><br/>
+      Eintragung in die Handwerksrolle: <span class="ph">[zuständige Handwerkskammer und Nummer, falls vorhanden, bitte ergänzen]</span>
+    </p>
+
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>
+      <span class="ph">[Name bitte ergänzen]</span><br/>
+      Vor dem Celler Tor 1, 31303 Burgdorf
+    </p>
+
+    <h2>Online-Terminbuchung</h2>
+    <p>Die Terminbuchung auf dieser Website erfolgt über den externen Anbieter Planity SAS. Nähere Informationen finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a> sowie direkt bei <a href="https://www.planity.com/de-DE/" target="_blank" rel="noopener">Planity</a>.</p>
+
+    <h2>EU-Streitschlichtung</h2>
+    <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>. Unsere E-Mail-Adresse finden Sie oben unter „Kontakt". Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle nicht verpflichtet und nehmen an einem solchen Verfahren nicht teil.</p>
+
+    <h2>Haftung für Inhalte</h2>
+    <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.</p>
+
+    <h2>Haftung für Links</h2>
+    <p>Unser Angebot enthält Links zu externen Websites Dritter (u. a. Planity, Google Maps, Instagram), auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+
+    <h2>Urheberrecht</h2>
+    <p>Die durch die Seitenbetreiber:innen erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Fotos auf dieser Website zeigen das Atelier von Spotlight Hair Design und sind Eigentum von Spotlight Hair Design. Beiträge Dritter sind als solche gekennzeichnet. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid rgba(32,27,20,.1);padding:clamp(46px,7vh,72px) clamp(20px,5vw,56px) 36px;background:rgba(255,255,255,.4)">
+  <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-start">
+    <div style="max-width:320px">
+      <img src="logo-ink.png" alt="Spotlight Hair Design" style="height:60px;width:auto;display:block;margin-bottom:18px"/>
+      <p style="font-size:14px;line-height:1.7;color:rgba(32,27,20,.55);font-weight:300;margin:0">Premium Haar-Atelier im Herzen von Burgdorf. Schnitt, Farbe &amp; Pflege auf höchstem Niveau.</p>
+      <a href="https://www.instagram.com/spotlight_hair_design_burgdorf/" target="_blank" rel="noopener" aria-label="Instagram — Spotlight Hair Design" style="display:inline-flex;align-items:center;gap:11px;margin-top:20px;font-size:13px;color:rgba(32,27,20,.62);text-decoration:none" style-hover="color:#b0824a"><span style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(32,27,20,.15);border-radius:50%;flex:0 0 auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></span> @spotlight_hair_design_burgdorf</a>
+    </div>
+    <div style="display:flex;gap:clamp(30px,5vw,70px);flex-wrap:wrap">
+      <div>
+        <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b0824a;margin-bottom:16px">Navigation</div>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:14px">
+          <a href="index.html#atelier" style="text-decoration:none;color:rgba(32,27,20,.65)" style-hover="color:#b0824a">Atelier</a>
+          <a href="index.html#bewertungen" style="text-decoration:none;color:rgba(32,27,20,.65)" style-hover="color:#b0824a">Bewertungen</a>
+          <a href="index.html#galerie" style="text-decoration:none;color:rgba(32,27,20,.65)" style-hover="color:#b0824a">Galerie</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b0824a;margin-bottom:16px">Kontakt</div>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;color:rgba(32,27,20,.65)">
+          <span>Vor dem Celler Tor 1<br/>31303 Burgdorf</span>
+          <a href="https://www.planity.com/de-DE/spotlight-hair-design-burgdorf-31303" target="_blank" rel="noopener" style="text-decoration:none;color:#b0824a">Termin buchen ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1180px;margin:44px auto 0;padding-top:24px;border-top:1px solid rgba(32,27,20,.1);display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;font-size:12px;color:rgba(32,27,20,.4)">
+    <span>© {{ year }} Spotlight Hair Design · Burgdorf</span>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+      <a href="impressum.html" style="color:rgba(32,27,20,.5);text-decoration:none" style-hover="color:#b0824a">Impressum</a>
+      <a href="datenschutz.html" style="color:rgba(32,27,20,.5);text-decoration:none" style-hover="color:#b0824a">Datenschutz</a>
+      <span>Online-Terminbuchung powered by Planity</span>
+    </div>
+  </div>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { menuOpen: false };
+
+  renderVals() {
+    return {
+      year: new Date().getFullYear(),
+      menuOpen: this.state.menuOpen,
+      setRoot: (el) => { this.root = el; },
+      setNav: (el) => { this.navEl = el; },
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+    };
+  }
+
+  componentDidMount() {
+    const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; io.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => { if (reduce) { el.style.opacity = '1'; el.style.transform = 'none'; } else io.observe(el); });
+    this._io = io;
+
+    this.onScroll = () => {
+      const el = this.navEl; if (!el) return;
+      const s = window.scrollY > 30;
+      el.style.background = s ? 'rgba(247,244,239,.82)' : 'transparent';
+      el.style.backdropFilter = s ? 'blur(14px)' : 'none';
+      el.style.webkitBackdropFilter = s ? 'blur(14px)' : 'none';
+      el.style.boxShadow = s ? '0 1px 0 rgba(32,27,20,.08)' : 'none';
+      el.style.paddingTop = s ? '13px' : '18px';
+      el.style.paddingBottom = s ? '13px' : '18px';
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onScroll();
+
+    this.mq = window.matchMedia('(max-width: 900px)');
+    this.applyMq = () => {
+      const links = document.querySelector('.lm-links');
+      const burger = document.querySelector('.lm-burger');
+      const small = this.mq.matches;
+      if (links) links.style.display = small ? 'none' : 'flex';
+      if (burger) burger.style.display = small ? 'block' : 'none';
+    };
+    this.applyMq();
+    this.mq.addEventListener('change', this.applyMq);
+  }
+
+  componentDidUpdate() { if (this.applyMq) this.applyMq(); }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
+    if (this.mq) this.mq.removeEventListener('change', this.applyMq);
+  }
+}
+</script>
+</body>
+</html>
