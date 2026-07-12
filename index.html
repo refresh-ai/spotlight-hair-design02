@@ -70,7 +70,7 @@
   <button onClick="{{ toggleMenu }}" class="lm-burger" style="display:none;background:none;border:none;color:#201b14;font-size:26px;cursor:pointer;padding:6px;line-height:1">≡</button>
 </nav>
 
-<div style="position:fixed;inset:0;z-index:140;background:rgba(247,244,239,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:{{ menuOpen ? '1' : '0' }};pointer-events:{{ menuOpen ? 'auto' : 'none' }};transition:opacity .35s cubic-bezier(.16,.8,.3,1)">
+<div ref="{{ setMenu }}" data-menu-state="closed" style="position:fixed;inset:0;z-index:140;background:rgba(247,244,239,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;opacity:0;pointer-events:none;transition:opacity .35s cubic-bezier(.16,.8,.3,1)">
   <button onClick="{{ closeMenu }}" style="position:absolute;top:22px;right:26px;background:none;border:none;color:#201b14;font-size:30px;cursor:pointer;line-height:1">×</button>
     <a onClick="{{ closeMenu }}" href="#bewertungen" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Bewertungen</a>
     <a onClick="{{ closeMenu }}" href="#atelier" style="text-decoration:none;font-family:'Instrument Serif',serif;font-size:30px;color:#201b14">Atelier</a>
@@ -292,8 +292,9 @@ class Component extends DCLogic {
       menuOpen: this.state.menuOpen,
       setRoot: (el) => { this.root = el; },
       setNav: (el) => { this.navEl = el; },
-      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
-      closeMenu: () => this.setState({ menuOpen: false }),
+      setMenu: (el) => { this.menuEl = el; },
+      toggleMenu: () => { const newState = !this.state.menuOpen; this.setState({ menuOpen: newState }); if (this.menuEl) { this.menuEl.style.opacity = newState ? '1' : '0'; this.menuEl.style.pointerEvents = newState ? 'auto' : 'none'; } },
+      closeMenu: () => { this.setState({ menuOpen: false }); if (this.menuEl) { this.menuEl.style.opacity = '0'; this.menuEl.style.pointerEvents = 'none'; } },
       team: [
         { name: 'Ibo', initial: 'I', role: 'Hair Stylist' },
         { name: 'Yasmin', initial: 'Y', role: 'Hair Stylist' },
